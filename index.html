@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Saaré – La maison, sans stress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3ee;--card:#fff;--ink:#2a1208;--mut:#6b5a52;--or:#e8793f;--or2:#c85f27;--line:#f0dccf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d110b;--card:#2b1a11;--ink:#fbeee6;--mut:#c4ada1;--line:#443026;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d110b;--card:#2b1a11;--ink:#fbeee6;--mut:#c4ada1;--line:#443026;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+header{text-align:center;padding:8px 0 4px}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:40px;letter-spacing:-1px}
+.logo svg{width:44px;height:44px}
+.tag{color:var(--or2);margin:0 0 12px}
+.status{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.status button{border:0;background:none;color:var(--or2);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.chips button.on{background:var(--or);border-color:var(--or);color:#fff}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.ad h3{margin:0 0 2px;font-size:17px}.ad p{margin:0;color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.price{font-weight:800}
+.num{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.5px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;background:var(--or);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.btn.out{background:none;border:2px solid var(--or);color:var(--or2)}
+.btn:focus-visible,.chips button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ov{position:fixed;inset:0;background:rgba(30,12,4,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0;text-align:center;font-size:26px;letter-spacing:-.5px}
+.sheet .sub{text-align:center;color:var(--mut);margin:4px 0 16px}
+.pass{background:var(--card);border-radius:20px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+.pass.hot{background:var(--or);color:#fff;border:0}
+.pass .top{display:flex;justify-content:space-between;align-items:flex-start;font-weight:800;font-size:20px}
+.pass .top span:last-child{font-size:24px}
+.badge{display:inline-block;background:#fde6d8;color:var(--or2);border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;margin-bottom:4px}
+.pass ul{list-style:none;padding:0;margin:12px 0 14px}.pass li{padding:3px 0 3px 28px;position:relative}
+.pass li:before{content:"✓";position:absolute;left:0;width:20px;height:20px;border-radius:50%;background:var(--or);color:#fff;font-size:12px;display:grid;place-items:center;top:5px}
+.pass.hot li:before{background:#fff;color:var(--or2)}
+.pass .btn{width:100%}.pass.hot .btn{background:#fff;color:var(--or2)}
+.pay{display:flex;gap:8px;margin:10px 0}
+.pay label{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700;cursor:pointer;background:var(--card)}
+.pay input{display:none}.pay input:checked+span{color:var(--or2)}
+.pay label:has(input:checked){border-color:var(--or)}
+input[type=tel],input[type=text],select{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--card);color:var(--ink);margin-bottom:10px}
+.small{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo"><svg viewBox="0 0 48 48" fill="none" stroke="#e8793f" stroke-width="3.5" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><path d="M12 25 24 14l12 11v11H28V28h-8v8h-8z"/></svg>Saaré</div>
+<p class="tag">La maison, sans stress</p>
+</header>
+<div class="chips" id="tabs"><button class="on" data-m="loc">Je cherche</button><button data-m="own">Je loue mon bien</button></div>
+<div class="status" id="sbar"><span id="st"></span><button id="stb">Débloquer</button></div>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div id="own" class="hide"></div>
+</div>
+
+<div class="ov" id="ov1"><div class="sheet" role="dialog" aria-label="Choisir un pass">
+<h2>Débloque les numéros</h2><p class="sub">Abonne-toi pour contacter les propriétaires</p>
+<div class="pass"><div class="top"><span>2 appartements</span><span>600 FCFA</span></div>
+<ul><li>2 numéros débloqués</li><li>WhatsApp direct</li></ul><button class="btn out" data-p="2">Choisir</button></div>
+<div class="pass hot"><span class="badge">Le plus rentable</span><div class="top"><span>Illimité</span><span>2.000 FCFA</span></div>
+<ul><li>Numéros illimités</li><li>WhatsApp direct</li><li>Priorité visites</li></ul><button class="btn" data-p="99">Choisir</button></div>
+<p class="small">Paiement par Orange Money / MTN MoMo</p>
+<button class="btn out" style="width:100%;margin-top:10px" data-close>Plus tard</button></div></div>
+
+<div class="ov" id="ov2"><div class="sheet" role="dialog" aria-label="Paiement">
+<h2 id="ptitle"></h2><p class="sub" id="psub"></p>
+<div class="pay"><label><input type="radio" name="op" value="Orange Money" checked><span>Orange Money</span></label>
+<label><input type="radio" name="op" value="MTN MoMo"><span>MTN MoMo</span></label></div>
+<input type="tel" id="tel" placeholder="Ton numéro (ex. 6 9X XX XX XX)" inputmode="tel" autocomplete="tel">
+<p class="small" id="dest" style="font-weight:700;color:var(--ink)"></p>
+<p class="small hide" id="err" style="color:#c0392b"></p>
+<button class="btn" style="width:100%" id="paybtn">J’ai payé</button>
+<p class="small">Entre ensuite ton numéro, puis appuie sur « J’ai payé ». Version démo : le paiement n’est pas encore vérifié automatiquement.</p>
+<button class="btn out" style="width:100%;margin-top:10px" data-close>Retour</button></div></div>
+
+<div class="ov" id="ov3"><div class="sheet" role="dialog" aria-label="Forfaits propriétaires"><h2>Forfaits propriétaires</h2><p class="sub">Publie tes appartements</p>
+<div class="pass"><div class="top"><span>3 appartements</span><span>2.000 FCFA</span></div><ul><li>3 annonces publiées</li><li>Contacts par WhatsApp</li></ul><button class="btn out" data-o="3">Choisir</button></div>
+<div class="pass hot"><span class="badge">Le plus rentable</span><div class="top"><span>Illimité</span><span>5.000 FCFA</span></div><ul><li>Annonces illimitées</li><li>Contacts par WhatsApp</li></ul><button class="btn" data-o="99">Choisir</button></div>
+<p class="small">Paiement par Orange Money / MTN MoMo</p><button class="btn out" style="width:100%;margin-top:10px" data-close>Plus tard</button></div></div>
+<script>
+var ADS=[
+{id:1,t:"Studio meublé",q:"Bastos, Yaoundé",v:"Yaoundé",p:60000,n:"690000101"},
+{id:2,t:"Chambre moderne",q:"Ngoa-Ekélé, près de l’Université de Yaoundé I",v:"Campus",p:25000,n:"677000202"},
+{id:3,t:"Appartement 2 chambres",q:"Bonamoussadi, Douala",v:"Douala",p:90000,n:"699000303"},
+{id:4,t:"Studio étudiant",q:"Molyko, Buea (près de l’Université)",v:"Campus",p:20000,n:"650000404"},
+{id:5,t:"Appartement 3 pièces",q:"Akwa, Douala",v:"Douala",p:120000,n:"670000505"},
+{id:6,t:"Chambre simple",q:"Bambili, Bamenda (près de l’Université)",v:"Campus",p:15000,n:"680000606"}];
+var VILLES=["Tout","Yaoundé","Douala","Campus"],filtre="Tout",choix=7,mode="loc",S;
+try{S=JSON.parse(localStorage.getItem("saare")||"null")}catch(e){}
+S=S||{pass:0,fin:0,ids:[]};
+function save(){try{localStorage.setItem("saare",JSON.stringify(S))}catch(e){}}
+function actif(){return S.pass&&Date.now()<S.fin}
+function restants(){return S.pass==99?Infinity:2-S.ids.length}
+function fmt(n){return n.toLocaleString("fr-FR")+" FCFA / mois"}
+function masque(n){return n.slice(0,1)+" •• •• •• "+n.slice(-2)}
+function aff(n){return n.replace(/(\d)(\d{2})(\d{2})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5")}
+function $(i){return document.getElementById(i)}
+function render(){
+ var a=actif(),h="";
+ $("st").textContent=a?((S.pass==99?"Pass illimité":"Pass 2 appartements")+" actif · "+(restants()===Infinity?"numéros illimités":restants()+" numéro(s) restant(s)")):"Numéros cachés";
+ $("stb").textContent=a?"Changer":"Débloquer";
+ $("chips").innerHTML=VILLES.map(function(v){return '<button class="'+(v==filtre?"on":"")+'" data-v="'+v+'">'+(v=="Campus"?"Près des campus":v)+'</button>'}).join("");
+ ADS.filter(function(x){return filtre=="Tout"||x.v==filtre}).forEach(function(x){
+  var ouvert=S.ids.indexOf(x.id)>-1&&a;
+  h+='<div class="ad"><h3>'+x.t+'</h3><p>'+x.q+'</p><div class="row"><span class="price">'+fmt(x.p)+'</span>';
+  if(ouvert&&!x.n)h+='<span class="num">Contact bientôt disponible</span></div></div>';else if(ouvert)h+='<span class="num">'+aff(x.n)+'</span></div><div class="row"><a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/237'+x.n+'?text='+encodeURIComponent("Bonjour, je suis intéressé par : "+x.t+" ("+x.q+") vu sur Saaré.")+'">WhatsApp direct</a></div></div>';
+  else h+='<span class="num">🔒 '+masque(x.n||"600000000")+'</span></div><div class="row"><button class="btn out" style="width:100%" data-u="'+x.id+'">Voir le numéro</button></div></div>';
+ });
+ $("list").innerHTML=h;
+}
+function ouvre(i){$(i).classList.add("show")}
+function ferme(){["ov1","ov2","ov3"].forEach(function(i){$(i).classList.remove("show")})}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t.dataset.v){filtre=t.dataset.v;render()}
+ if(t.dataset.u){var id=+t.dataset.u;
+  if(!actif()){ouvre("ov1");return}
+  if(restants()<=0){ouvre("ov1");return}
+  if(S.ids.indexOf(id)<0)S.ids.push(id);save();render()}
+ if(t.dataset.p||t.dataset.o){mode=t.dataset.o?"own":"loc";choix=+(t.dataset.o||t.dataset.p);ferme();
+  $("ptitle").textContent=PRIX[mode][choix][0];
+  $("psub").textContent=PRIX[mode][choix][1]+" FCFA · 30 jours";majDest();
+  $("err").classList.add("hide");ouvre("ov2")}
+ if(t.hasAttribute("data-close"))ferme();
+ if(t.id=="stb")ouvre("ov1");
+ if(t.dataset.m)vue(t.dataset.m);
+ if(t.id=="oplans")ouvre("ov3");
+ if(t.id=="opub")publie();
+ if(t.id=="ov1"||t.id=="ov2"||t.id=="ov3")ferme();
+});
+var PRIX={loc:{2:["Pass 2 appartements","600"],99:["Pass illimité","2.000"]},own:{3:["Forfait 3 appartements","2.000"],99:["Forfait illimité","5.000"]}};
+var O;try{O=JSON.parse(localStorage.getItem("saare_o")||"null")}catch(e){}O=O||{plan:0,fin:0,n:0};
+try{JSON.parse(localStorage.getItem("saare_a")||"[]").forEach(function(a){ADS.push(a)})}catch(e){}
+function saveO(){try{localStorage.setItem("saare_o",JSON.stringify(O))}catch(e){}}
+function oact(){return O.plan&&Date.now()<O.fin}
+function vue(m){var o=m=="own";$("own").classList.toggle("hide",!o);["list","chips","sbar"].forEach(function(i){$(i).classList.toggle("hide",o)});
+ document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m==m)});if(o)renderOwn();else render()}
+function renderOwn(){var h,max=O.plan==99?Infinity:3;
+ if(!oact()){h='<div class="ad"><h3>Publie tes appartements</h3><p>Choisis un forfait pour montrer tes annonces aux chercheurs.</p><div class="row"><button class="btn" style="width:100%" id="oplans">Voir les forfaits</button></div></div>'}
+ else{h='<div class="status"><span>'+(O.plan==99?"Forfait illimité":"Forfait 3 appartements")+' · '+O.n+(max==Infinity?"":"/3")+' publié(s)</span><button id="oplans">Changer</button></div>';
+  if(O.n>=max)h+='<div class="ad"><p>Limite atteinte. Passe au forfait illimité pour publier plus.</p></div>';
+  else h+='<div class="ad"><h3>Nouvelle annonce</h3><div style="height:10px"></div><input type="text" id="oti" placeholder="Titre (ex. Studio meublé)"><input type="text" id="oq" placeholder="Quartier (ex. Molyko, Buea)"><select id="ovl"><option>Yaoundé</option><option>Douala</option><option value="Campus">Près d’un campus</option></select><input type="tel" id="op" placeholder="Loyer par mois (FCFA)" inputmode="numeric"><input type="tel" id="on" placeholder="Ton numéro WhatsApp" inputmode="tel"><p class="small hide" id="oerr" style="color:#c0392b"></p><button class="btn" style="width:100%" id="opub">Publier l’annonce</button></div>'}
+ $("own").innerHTML=h}
+function publie(){var t=$("oti").value.trim(),q=$("oq").value.trim(),p=+$("op").value.replace(/\D/g,""),n=$("on").value.replace(/\D/g,"");
+ if(!t||!q||!p||n.length<9){$("oerr").textContent="Remplis tous les champs (numéro à 9 chiffres).";$("oerr").classList.remove("hide");return}
+ ADS.push({id:Date.now(),t:t,q:q,v:$("ovl").value,p:p,n:n.slice(-9)});
+ try{localStorage.setItem("saare_a",JSON.stringify(ADS.filter(function(x){return x.id>1e6})))}catch(e){}
+ O.n++;saveO();renderOwn()}
+var NUM={"Orange Money":"6 98 56 98 85","MTN MoMo":"6 79 88 84 06"};
+function majDest(){var op=document.querySelector('input[name=op]:checked').value;$("dest").textContent="Envoie "+PRIX[mode][choix][1]+" FCFA au "+NUM[op]+" ("+op+")"}
+document.querySelectorAll('input[name=op]').forEach(function(r){r.onchange=majDest});
+$("paybtn").onclick=function(){
+ var n=$("tel").value.replace(/\D/g,"");
+ if(n.length<9){$("err").textContent="Entre un numéro à 9 chiffres.";$("err").classList.remove("hide");return}
+ if(mode=="own"){O={plan:choix,fin:Date.now()+30*864e5,n:O.n};saveO();ferme();renderOwn()}
+ else{S={pass:choix,fin:Date.now()+30*864e5,ids:[]};save();ferme();render()}
+};
+var SB="https://ojuuxyqhnzivqdayxwlx.supabase.co",KEY="sb_publishable_9ex5CUehiFKBpHpPXHVJZA_REIa1G7u";
+fetch(SB+"/rest/v1/annonces?select=*&order=cree_le.desc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}})
+.then(function(r){return r.json()}).then(function(rows){
+ if(Array.isArray(rows)&&rows.length){ADS=rows.map(function(a){return{id:a.id,t:a.titre,q:a.quartier,v:a.zone,p:a.loyer,n:null}});render()}
+}).catch(function(){});
+render();
+</script>
+</body>
+                                                                                                                  </html>
